@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuixClient: o Minecraft, à tua maneira</title>
 <meta name="description" content="Um launcher e um cliente de Minecraft Java no mesmo sítio. Mods, contas, HUD e menus novos. Grátis, para Windows.">
-<meta name="theme-color" content="#7fb2d8">
+<meta name="theme-color" content="#0b1020">
 <link rel="canonical" href="https://quixlauncher.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quixlauncher.github.io/">
@@ -19,14 +19,14 @@
 <link rel="icon" href="favicon-16x16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="font/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/sky-day.webp" as="image">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#conteudo" data-t="skip">Saltar para o conteúdo</a>
 
 <header class="bar">
-  <a class="brand" href="#topo"><img src="img/logo.webp" alt="" width="30" height="30">QuixClient</a>
+  <a class="brand" href="#topo"><img src="img/logo.webp" alt="" width="28" height="28">QuixClient</a>
   <nav>
     <a href="#jogo" data-t="nav_game">No jogo</a>
     <a href="#hud">HUD</a>
@@ -38,78 +38,101 @@
 </header>
 
 <main id="conteudo">
-<section class="hero" id="topo">
-  <div class="hero-words">
-    <h1 data-t="hero_title">O Minecraft,<br>à tua maneira.</h1>
-    <p data-t="hero_text">Um launcher e um cliente no mesmo sítio. Escolhes a versão, juntas os mods e entras no teu mundo.</p>
-    <p class="act">
-      <a class="button" href="https://github.com/QuixLauncher/quix-releases/releases/latest/download/QuixClient-setup.exe" data-t="hero_get">Transferir para Windows</a>
-      <span data-t="hero_note">Grátis. Windows 10 e 11, 24 MB.</span>
-    </p>
-  </div>
-</section>
-
-<section class="dive" id="jogo" aria-labelledby="dive-title">
-  <div class="dive-stage">
-    <div class="dive-window">
-      <img class="from" src="img/app-home.webp" width="2000" height="1250" alt="O início do launcher: a instância Sobrevivência pronta a jogar, os últimos mundos e o tempo de jogo da semana." data-alt="alt_home">
-      <img class="to" src="img/title.webp" width="1920" height="1080" alt="O menu do Minecraft com o Quix: letras grandes, a paisagem e o jogador com a sua skin." data-alt="alt_title">
+<!-- The valley becomes the launcher, and the launcher becomes the game. -->
+<section class="voyage" id="topo">
+  <div class="stage">
+    <div class="haze" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="world">
+      <video class="flight" data-scrub="flight" poster="img/flight.webp" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="morning" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <video class="game" data-film="title" muted playsinline loop preload="none" data-label="alt_title" aria-label="O menu do Minecraft com o Quix: letras grandes, a paisagem e o jogador com a sua skin."></video>
+      <div class="pieces" role="img" data-label="alt_home" aria-label="O início do launcher: a instância Sobrevivência pronta a jogar, os últimos mundos, o tempo de jogo da semana e as últimas capturas.">
+        <div class="piece" data-piece="bar"><img alt=""></div>
+        <div class="piece" data-piece="side"><i></i><img alt=""></div>
+        <div class="piece" data-piece="words"><img alt=""></div>
+        <div class="piece" data-piece="worlds"><i></i><img alt=""></div>
+        <div class="piece" data-piece="time"><i></i><img alt=""></div>
+        <div class="piece" data-piece="shots"><i></i><img alt=""></div>
+        <div class="piece" data-piece="play"><img alt=""></div>
+        <svg class="arrow" viewBox="-1 -1 18 27" aria-hidden="true"><path d="M0 0V22L5.2 17.4 8.6 25 12 23.5 8.7 16 15.6 15.6Z" fill="#fff" stroke="#14161e" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
     </div>
-    <h2 class="dive-words" id="dive-title" data-t="dive_title">Carregas em Jogar.<br>O desenho continua.</h2>
+    <canvas class="petals" aria-hidden="true"></canvas>
+    <div class="hero-words">
+      <h1 data-t="hero_title"><span><b>O Minecraft,</b></span><span><b>à tua maneira.</b></span></h1>
+      <div class="hero-act">
+        <p data-t="hero_text">Um launcher e um cliente no mesmo sítio. Escolhes a versão, juntas os mods e entras no teu mundo.</p>
+        <p class="act">
+          <a class="button" href="https://github.com/QuixLauncher/quix-releases/releases/latest/download/QuixClient-setup.exe"><span data-t="hero_get">Transferir para Windows</span></a>
+          <small data-t="hero_note">Grátis. Windows 10 e 11.</small>
+        </p>
+      </div>
+    </div>
+    <h2 class="say first" data-t="say_launcher">Começa no launcher</h2>
+    <h2 class="say second" data-t="say_game">e continua no jogo</h2>
   </div>
 </section>
 
-<section class="menus" aria-labelledby="menus-title">
-  <div class="words">
-    <h2 id="menus-title" data-t="menus_title">Os menus do jogo, feitos de novo</h2>
-    <p data-t="menus_text">Tudo o que o Minecraft já fazia continua lá. Só que agora se lê bem e tem a cara do teu mundo.</p>
+<section class="menus" id="jogo" aria-labelledby="menus-title">
+  <div class="stage">
+    <canvas class="glow" width="32" height="18" aria-hidden="true"></canvas>
+    <div class="menus-words">
+      <h2 id="menus-title" data-t="menus_title">Os menus do jogo, feitos de novo</h2>
+      <ol class="names">
+        <li><button type="button" data-go="players"><strong data-t="m1">Quem vai jogar?</strong></button><div><p data-t="m1p">Trocas de conta Microsoft ou de nick sem fechar o jogo.</p></div></li>
+        <li><button type="button" data-go="servers"><strong data-t="m2">Servidores</strong></button><div><p data-t="m2p">Cada um com o sítio dele por trás, tal como o viste da última vez.</p></div></li>
+        <li><button type="button" data-go="create"><strong data-t="m3">Criar mundo</strong></button><div><p data-t="m3p">Nome, modo e opções num só ecrã.</p></div></li>
+        <li><button type="button" data-go="pause"><strong data-t="m4">Pausa</strong></button><div><p data-t="m4p">O jogo fica à vista. Os mods e o HUD estão a um clique.</p></div></li>
+      </ol>
+    </div>
+    <div class="screen">
+      <video data-film="players" muted playsinline loop preload="none" data-label="alt_players" aria-label="Quatro jogadores em fila com as suas skins; a escolha passa de um para outro."></video>
+      <video data-film="servers" muted playsinline loop preload="none" data-label="alt_servers" aria-label="A lista de servidores, com cada servidor por trás do seu nome."></video>
+      <video data-film="create" muted playsinline loop preload="none" data-label="alt_create" aria-label="Criar um mundo: o nome, o modo de jogo e as opções."></video>
+      <video data-film="pause" muted playsinline loop preload="none" data-label="alt_pause" aria-label="O menu de pausa a entrar sobre o jogo."></video>
+    </div>
   </div>
-  <ul class="strip" tabindex="0" aria-labelledby="menus-title">
-    <li><img src="img/players.webp" width="1920" height="1080" loading="lazy" alt="Quatro jogadores em fila com as suas skins, um deles escolhido." data-alt="alt_players"><h3 data-t="m1">Quem vai jogar?</h3><p data-t="m1p">Trocas de conta Microsoft ou de nick sem fechar o jogo.</p></li>
-    <li><img src="img/servers.webp" width="1920" height="1080" loading="lazy" alt="A lista de servidores com a paisagem do servidor escolhido ao fundo." data-alt="alt_servers"><h3 data-t="m2">Servidores</h3><p data-t="m2p">Vês a mensagem de cada um, quem lá está e a paisagem que lhe calhou.</p></li>
-    <li><img src="img/create.webp" width="1920" height="1080" loading="lazy" alt="Criar um mundo: nome, modo de jogo e opções num só ecrã." data-alt="alt_create"><h3 data-t="m3">Criar mundo</h3><p data-t="m3p">Nome, modo e opções num só ecrã.</p></li>
-    <li><img src="img/pause.webp" width="1920" height="1080" loading="lazy" alt="O menu de pausa sobre o jogo." data-alt="alt_pause"><h3 data-t="m4">Pausa</h3><p data-t="m4p">O jogo fica à vista. Os mods e o HUD estão a um clique.</p></li>
-  </ul>
 </section>
 
 <section class="hud" id="hud" aria-labelledby="hud-title">
-  <div class="hud-picture">
-    <img id="hud-play" src="img/hud-a.webp" width="1920" height="1080" loading="lazy" alt="A jogar num cerejal: imagens por segundo, bússola, efeitos, coordenadas e armadura nos cantos." data-alt="alt_hud">
-    <img id="hud-edit" src="img/editor.webp" width="1920" height="1080" alt="O editor do HUD: cada elemento arrasta-se para onde se quiser." data-alt="alt_editor" hidden>
-  </div>
-  <div class="hud-words">
-    <h2 id="hud-title" data-t="hud_title">O HUD fica onde o puseres</h2>
-    <div>
+  <div class="stage">
+    <h2 id="hud-title" data-t="hud_title"><span>O HUD fica</span><span>onde o puseres</span></h2>
+    <div class="hud-film">
+      <video data-film="hud" muted playsinline loop preload="none" data-label="alt_hud" aria-label="A voar sobre um cerejal com o HUD do Quix nos cantos, e um zoom a meio."></video>
+      <video data-film="editor" muted playsinline loop preload="none" data-label="alt_editor" aria-label="O editor do HUD: a armadura e as coordenadas são arrastadas para outro sítio."></video>
+    </div>
+    <div class="hud-words">
       <p data-t="hud_text">25 elementos, seis aspetos e quatro conjuntos prontos. Arrastas, encaixa no sítio, e partilhas o teu com um código.</p>
       <div class="switch" role="group" aria-labelledby="hud-title">
-        <button type="button" aria-pressed="true" data-show="hud-play" data-t="hud_play">A jogar</button>
-        <button type="button" aria-pressed="false" data-show="hud-edit" data-t="hud_edit">A editar</button>
+        <i aria-hidden="true"></i>
+        <button type="button" aria-pressed="true" data-hud="hud" data-t="hud_play">A jogar</button>
+        <button type="button" aria-pressed="false" data-hud="editor" data-t="hud_edit">A editar</button>
       </div>
     </div>
   </div>
 </section>
 
 <section class="launcher" id="launcher" aria-labelledby="launcher-title">
-  <div class="words">
-    <h2 id="launcher-title" data-t="launcher_title">Um launcher que se percebe à primeira</h2>
-  </div>
+  <h2 id="launcher-title" data-t="launcher_title" data-rise>Um launcher que se percebe à primeira</h2>
   <div class="pair">
-    <img src="img/app-library.webp" width="2000" height="1250" loading="lazy" alt="A biblioteca com quatro instâncias, cada uma com a sua paisagem." data-alt="alt_library">
-    <div>
+    <div class="window"><video data-film="library" muted playsinline loop preload="none" data-label="alt_library" aria-label="Abrir uma instância na biblioteca, passar pelos separadores e mudar a memória."></video></div>
+    <div data-rise>
       <h3 data-t="l1">Uma instância para cada coisa</h3>
-      <p data-t="l1p">Cada uma com os seus mods, mundos e versão, do 1.6.1 ao 26.3. O Java certo é descarregado sozinho.</p>
+      <p data-t="l1p">Cada uma com os seus mods, mundos e versão, do 1.6.1 ao 26.3. Tudo o que é dela está na página dela.</p>
     </div>
   </div>
   <div class="pair other">
-    <img src="img/app-explore.webp" width="2000" height="1250" loading="lazy" alt="A página Explorar com mods do Modrinth e filtros." data-alt="alt_explore">
-    <div>
+    <div class="window"><video data-film="explore" muted playsinline loop preload="none" data-label="alt_explore" aria-label="A página Explorar com os mods mais descarregados do Modrinth."></video></div>
+    <div data-rise>
       <h3 data-t="l2">Mods e modpacks sem sair dali</h3>
       <p data-t="l2p">Procuras no Modrinth e no CurseForge. Do Modrinth instalas com um clique, já com o que cada mod precisa.</p>
     </div>
   </div>
   <div class="pair">
-    <img src="img/app-accounts.webp" width="2000" height="1250" loading="lazy" alt="A página da conta com três jogadores e as suas skins." data-alt="alt_accounts">
-    <div>
+    <div class="window"><video data-film="accounts" muted playsinline loop preload="none" data-label="alt_accounts" aria-label="As definições do launcher e a página da conta, com três jogadores e as suas skins."></video></div>
+    <div data-rise>
       <h3 data-t="l3">As tuas contas, com a skin de cada uma</h3>
       <p data-t="l3p">Juntas várias contas Microsoft, e nicks para jogar sozinho ou em LAN. Mudas de skin e de capa no mesmo sítio.</p>
     </div>
@@ -117,62 +140,65 @@
   <ul class="also">
     <li data-t="a1">Fabric, Quilt, NeoForge e Forge</li>
     <li data-t="a2">Traz instâncias de outros launchers</li>
-    <li data-t="a3">Volta direto ao último mundo ou servidor</li>
+    <li data-t="a3">Volta direto ao último mundo</li>
     <li data-t="a4">Mostra quanto jogaste esta semana</li>
     <li data-t="a5">Atualiza-se sozinho</li>
-    <li data-t="a6">Em português e em inglês</li>
   </ul>
 </section>
 
 <section class="speed" aria-labelledby="speed-title">
-  <div class="words">
-    <h2 id="speed-title" data-t="speed_title">Mais do dobro das imagens por segundo</h2>
-    <p data-t="speed_text">O Quix junta seis mods de desempenho que funcionam bem juntos. Um clique e estão na tua instância.</p>
+  <div class="stage">
+    <video class="cover" data-scrub="sunset" poster="img/sunset.webp" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="dim" aria-hidden="true"></div>
+    <div class="speed-words">
+      <h2 id="speed-title" data-t="speed_title">Mais do dobro das imagens por segundo</h2>
+      <p data-t="speed_text">Seis mods de desempenho que funcionam bem juntos. Um clique e estão na tua instância.</p>
+      <dl class="bars">
+        <div><dt data-t="speed_before">Minecraft sem mods</dt><dd style="--n:.431"><b data-count="315">315</b> FPS</dd></div>
+        <div class="ours"><dt data-t="speed_after">Com o conjunto do Quix</dt><dd style="--n:1"><b data-count="731">731</b> FPS</dd></div>
+      </dl>
+      <p class="foot" data-t="speed_foot">Medido a 13 de dezembro de 2026 com 250 criaturas no ecrã: Minecraft 26.2, RTX 2060, 1080p, 20 chunks, sem shaders. O resultado muda de PC para PC.</p>
+    </div>
   </div>
-  <dl class="bars">
-    <div><dt data-t="speed_before">Minecraft sem mods</dt><dd style="--n:43.1%">315 FPS</dd></div>
-    <div class="ours"><dt data-t="speed_after">Com o conjunto do Quix</dt><dd style="--n:100%">731 FPS</dd></div>
-  </dl>
-  <p class="foot" data-t="speed_foot">Medido a 13 de dezembro de 2026 com 250 criaturas no ecrã: Minecraft 26.2, RTX 2060, 1080p, 20 chunks, sem shaders. O resultado muda de PC para PC.</p>
 </section>
 
-<section class="night">
-  <div class="own">
-    <h2 data-t="own_title">O que é teu fica contigo</h2>
-    <div>
-      <p data-t="own1">Sem anúncios, e sem seguir o que fazes.</p>
-      <p data-t="own2">Entras sempre na página da Microsoft. O Quix nunca vê a tua palavra-passe.</p>
-      <p data-t="own3">Se algo falhar, perguntamos antes de enviar o erro e mostramos o que vai. Nunca leva o teu nome, pastas, servidores ou conversas.</p>
-      <p data-t="own4">Num servidor, os outros jogadores com Quix veem que também usas. Desligas isso quando quiseres.</p>
+<section class="own" aria-labelledby="own-title">
+  <h2 id="own-title" data-t="own_title" data-rise>O que é teu fica contigo</h2>
+  <p class="lit" data-t="own">Sem anúncios, e sem seguir o que fazes. Entras sempre na página da Microsoft, e o Quix nunca vê a tua palavra-passe. Se algo falhar, perguntamos antes de enviar o erro e mostramos o que vai: nunca o teu nome, pastas, servidores ou conversas.</p>
+  <p class="aside" data-t="own4">Num servidor, os outros jogadores com Quix veem que também usas. Desligas isso quando quiseres.</p>
+</section>
+
+<section class="faq" id="perguntas" aria-labelledby="faq-title">
+  <h2 id="faq-title" data-t="faq_title" data-rise>Perguntas</h2>
+  <div>
+    <details><summary data-t="q1">Preciso de ter o Minecraft?</summary><p data-t="q1p">Sim. Entras com uma conta Microsoft que tenha o Minecraft Java.</p></details>
+    <details><summary data-t="q2">O Windows diz que protegeu o PC. É normal?</summary><p data-t="q2p">Sim, por enquanto. O instalador ainda não tem uma assinatura paga, por isso o Windows avisa. Carrega em Mais informações e depois em Executar mesmo assim.</p></details>
+    <details><summary data-t="q3">Em que versões tenho os menus e o HUD do Quix?</summary><p data-t="q3p">Em instâncias Fabric do Minecraft 26.3, 26.2 e 1.21.11. No 1.21.1 tens uma versão mais simples do HUD. As outras versões abrem com os menus normais do Minecraft.</p></details>
+    <details><summary data-t="q4">Funciona com os mods que já uso?</summary><p data-t="q4p">Testámos com 60 mods ao mesmo tempo, incluindo Sodium, Iris, Replay Mod e os mapas do Xaero. Se algum falhar, o launcher pergunta se nos podes enviar o erro.</p></details>
+    <details><summary data-t="q5">Há para Mac ou Linux?</summary><p data-t="q5p">Ainda não. Por agora é só para Windows 10 e 11.</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <div class="stage">
+    <video class="cover" data-scrub="night" poster="img/night.webp" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="dim" aria-hidden="true"></div>
+    <div class="end-words">
+      <h2 data-t="end_title">O teu mundo<br>está à espera.</h2>
+      <p class="act">
+        <a class="button" href="https://github.com/QuixLauncher/quix-releases/releases/latest/download/QuixClient-setup.exe"><span data-t="hero_get">Transferir para Windows</span></a>
+        <small data-t="hero_note">Grátis. Windows 10 e 11.</small>
+      </p>
     </div>
+    <footer>
+      <p data-t="legal">O QuixClient não é um produto oficial do Minecraft. Não tem aprovação nem ligação à Mojang ou à Microsoft.</p>
+      <p data-t="credits">Sons dos menus feitos com a <a href="https://elevenlabs.io">ElevenLabs</a>. Letra Geist, da Vercel. Filmes do jogo com o shader Complementary Reimagined. Os mods nas imagens são dos seus autores.</p>
+      <p><a href="https://github.com/QuixLauncher/quix-releases/releases" data-t="versions">Todas as versões</a> <button type="button" id="still" aria-pressed="false" data-t="still">Parar os filmes</button></p>
+    </footer>
   </div>
-
-  <div class="faq" id="perguntas">
-    <h2 data-t="faq_title">Perguntas</h2>
-    <div>
-      <details><summary data-t="q1">Preciso de ter o Minecraft?</summary><p data-t="q1p">Sim. Entras com uma conta Microsoft que tenha o Minecraft Java.</p></details>
-      <details><summary data-t="q2">O Windows diz que protegeu o PC. É normal?</summary><p data-t="q2p">Sim, por enquanto. O instalador ainda não tem uma assinatura paga, por isso o Windows avisa. Carrega em Mais informações e depois em Executar mesmo assim.</p></details>
-      <details><summary data-t="q3">Em que versões tenho os menus e o HUD do Quix?</summary><p data-t="q3p">Em instâncias Fabric do Minecraft 26.3, 26.2 e 1.21.11. No 1.21.1 tens uma versão mais simples do HUD. As outras versões abrem com os menus normais do Minecraft.</p></details>
-      <details><summary data-t="q4">Funciona com os mods que já uso?</summary><p data-t="q4p">Testámos com 60 mods ao mesmo tempo, incluindo Sodium, Iris, Replay Mod e os mapas do Xaero. Se algum falhar, o launcher pergunta se nos podes enviar o erro.</p></details>
-      <details><summary data-t="q5">Há para Mac ou Linux?</summary><p data-t="q5p">Ainda não. Por agora é só para Windows 10 e 11.</p></details>
-    </div>
-  </div>
-
-  <div class="end">
-    <h2 data-t="end_title">O teu mundo<br>está à espera.</h2>
-    <p class="act">
-      <a class="button" href="https://github.com/QuixLauncher/quix-releases/releases/latest/download/QuixClient-setup.exe" data-t="hero_get">Transferir para Windows</a>
-      <span data-t="end_note">Versão 0.4.0, grátis.</span>
-    </p>
-  </div>
-
-  <footer>
-    <p data-t="legal">O QuixClient não é um produto oficial do Minecraft. Não tem aprovação nem ligação à Mojang ou à Microsoft.</p>
-    <p data-t="credits">Sons dos menus feitos com a <a href="https://elevenlabs.io">ElevenLabs</a>. Letra Geist, da Vercel. Os mods nas imagens são dos seus autores.</p>
-    <p><a href="https://github.com/QuixLauncher/quix-releases/releases" data-t="versions">Todas as versões</a></p>
-  </footer>
 </section>
 </main>
+<script src="words.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>
