@@ -17,7 +17,7 @@ window.ENGLISH = {
     m1: 'Who is playing?',
     m1p: 'Change Microsoft account or name without closing the game.',
     m2: 'Servers',
-    m2p: 'Your list, with how many players are on each one.',
+    m2p: 'Each with a picture of the place you were in.',
     m3: 'Create a world',
     m3p: 'Name, mode and options on one screen.',
     m4: 'Pause',
@@ -62,7 +62,6 @@ window.ENGLISH = {
     end_title: 'Your world<br>is waiting.',
     legal:
       'QuixClient is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.',
-    versions: 'All versions',
   },
   label: {
     alt_home:
