@@ -62,10 +62,7 @@ window.ENGLISH = {
     end_title: 'Your world<br>is waiting.',
     legal:
       'QuixClient is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.',
-    credits:
-      'Menu sounds made with <a href="https://elevenlabs.io">ElevenLabs</a>. Geist typeface by Vercel. Game films with the Complementary Reimagined shader. The mods in the pictures belong to their authors.',
     versions: 'All versions',
-    still: 'Stop the films',
   },
   label: {
     alt_home:

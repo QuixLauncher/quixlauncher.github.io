@@ -4,7 +4,9 @@ A página em https://quixlauncher.github.io/. Não há nada para instalar ou com
 
 - `index.html`: a página, em português.
 - `words.js`: os mesmos textos em inglês.
-- `site.js`: o movimento. Cada secção é uma cena (`scene`) que recebe quanto já passou, de 0 a 1.
+- `site.js`: o movimento. O scroll só escolhe a cena (`steps`); a cena corre sozinha, em filme e CSS.
+  O que segue o scroll (`scene`) só se desloca, roda ou muda de opacidade. Ao mudar `style.css`,
+  `site.js` ou `words.js`, sobe o `?v=` em `index.html`.
 - `style.css`: o desenho. É um dia no vale do Quix: manhã, pôr do sol e noite.
 
 Em `film/` e `img/`, o que tem texto existe duas vezes: `-pt` e `-en` (ou `pt/` e `en/`). São filmes
