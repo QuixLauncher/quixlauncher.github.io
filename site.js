@@ -88,6 +88,7 @@ for (const video of $$('[data-scrub]')) {
           video.addEventListener('loadeddata', () => {
             scrub.ready = true
             video.classList.add('ready')
+            again()
           })
           video.load()
         })
@@ -95,7 +96,13 @@ for (const video of $$('[data-scrub]')) {
     },
     { rootMargin: '150% 0px' },
   )
+  // It may have been moving when the scroll stopped: it still has to reach the right moment.
+  video.addEventListener('seeked', again)
   watch.observe(video)
+}
+/** Every section is drawn once more, even if nothing scrolled. */
+function again() {
+  for (const one of scenes) one.drawn = undefined
 }
 function seek(name, t) {
   const { video, ready } = scrubs[name]
@@ -261,6 +268,10 @@ const order = $$('[data-go]', menus).map(button => button.dataset.go)
 const screen = $('.screen', menus)
 const glow = $('.glow', menus)
 const light = glow.getContext('2d', { alpha: false })
+// The valley lights it until the menus' own films play.
+const valley = new Image()
+valley.onload = () => light.drawImage(valley, 0, 0, 32, 18)
+valley.src = 'img/flight.webp'
 let showing = -1
 const menuScene = scene('.menus', p => {
   const now = clamp(Math.floor(p * order.length * 0.999), 0, order.length - 1)
@@ -294,7 +305,7 @@ show(0)
 /** The screen lights the wall behind it. */
 function shine() {
   const video = $(`[data-film=${order[showing]}]`)
-  if (video.readyState >= 2) light.drawImage(video, 0, 0, 32, 18)
+  if (video.readyState >= 2 && !video.paused) light.drawImage(video, 0, 0, 32, 18)
 }
 
 // The HUD film opens until it fills the window.
@@ -385,7 +396,7 @@ reading.passing = true
 
 const endWords = $('.end-words')
 scene('.end', p => {
-  seek('night', span(p, 0, 0.9))
+  seek('night', span(p, 0, 0.9) * 0.64) // Stops with the moon above the words.
   const t = out(span(p, 0.3, 0.75))
   endWords.style.opacity = span(p, 0.3, 0.55)
   endWords.style.transform = `translate3d(0, ${(1 - t) * 130}px, 0) scale(${mix(0.92, 1, t)})`

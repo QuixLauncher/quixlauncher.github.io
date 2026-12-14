@@ -17,7 +17,7 @@ window.ENGLISH = {
     m1: 'Who is playing?',
     m1p: 'Change Microsoft account or name without closing the game.',
     m2: 'Servers',
-    m2p: 'Each with its own place behind it, just as you last saw it.',
+    m2p: 'Your list, with how many players are on each one.',
     m3: 'Create a world',
     m3p: 'Name, mode and options on one screen.',
     m4: 'Pause',
