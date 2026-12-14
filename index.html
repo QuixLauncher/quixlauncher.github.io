@@ -1,1082 +1,178 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080B10">
-  
-  <!-- Primary Meta Tags -->
-  <title>Quix — Your Minecraft. Your way.</title>
-  <meta name="title" content="Quix — Your Minecraft. Your way.">
-  <meta name="description" content="A fresh, elegant home for your Minecraft Java setups. Quix is a free Minecraft launcher currently in planning and early development for Windows.">
-
-  <!-- Open Graph / Social Sharing (High-impact 1200x630 banner) -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://quixlauncher.github.io/">
-  <meta property="og:title" content="Quix — Your Minecraft. Your way.">
-  <meta property="og:description" content="A fresh, elegant home for your Minecraft Java setups. Independent, free, and designed to keep everything in its place.">
-  <meta property="og:image" content="./og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:title" content="Quix — Your Minecraft. Your way.">
-  <meta property="twitter:description" content="A fresh, elegant home for your Minecraft Java setups. In planning and early development for Windows.">
-  <meta property="twitter:image" content="./og-image.png">
-
-  <!-- Optimized Official Favicons (Preserving original design 100%) -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-
-  <!-- Google Typography: Plus Jakarta Sans, Sora & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Production Stylesheet -->
-  <link rel="stylesheet" href="./style.css">
-
-  <!-- Internationalization Translations -->
-  <script src="./translations.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuixClient: o Minecraft, à tua maneira</title>
+<meta name="description" content="Um launcher e um cliente de Minecraft Java no mesmo sítio. Mods, contas, HUD e menus novos. Grátis, para Windows.">
+<meta name="theme-color" content="#7fb2d8">
+<link rel="canonical" href="https://quixlauncher.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quixlauncher.github.io/">
+<meta property="og:title" content="QuixClient: o Minecraft, à tua maneira">
+<meta property="og:description" content="Um launcher e um cliente de Minecraft Java no mesmo sítio. Grátis, para Windows.">
+<meta property="og:image" content="https://quixlauncher.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32x32.png" sizes="32x32">
+<link rel="icon" href="favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="font/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/sky-day.webp" as="image">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#conteudo" data-t="skip">Saltar para o conteúdo</a>
 
-  <!-- Cinematic Language Transition Screen -->
-  <div class="lang-transition-veil" id="lang-veil" aria-hidden="true">
-    <div class="lang-transition-backdrop"></div>
-    <div class="lang-transition-content">
-      <div class="lang-transition-logo-wrap">
-        <div class="lang-logo-glow"></div>
-        <img src="./Quix Icon.png" alt="Quix" class="lang-transition-logo" width="68" height="68">
-      </div>
-      <div class="lang-transition-hud">
-        <div class="lang-hud-tag" data-i18n="veil_tag">QUIX // SYSTEM LOCALE</div>
-        <div class="lang-hud-status" id="lang-transition-status">SWITCHING TO PORTUGUÊS...</div>
-        <div class="lang-laser-bar">
-          <div class="lang-laser-runner"></div>
-        </div>
+<header class="bar">
+  <a class="brand" href="#topo"><img src="img/logo.webp" alt="" width="30" height="30">QuixClient</a>
+  <nav>
+    <a href="#jogo" data-t="nav_game">No jogo</a>
+    <a href="#hud">HUD</a>
+    <a href="#launcher">Launcher</a>
+    <a href="#perguntas" data-t="nav_faq">Perguntas</a>
+  </nav>
+  <button class="lang" type="button" id="lang" aria-label="Read this page in English">EN</button>
+  <a class="get" href="https://github.com/QuixLauncher/quix-releases/releases/latest/download/QuixClient-setup.exe" data-t="get">Transferir</a>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="topo">
+  <div class="hero-words">
+    <h1 data-t="hero_title">O Minecraft,<br>à tua maneira.</h1>
+    <p data-t="hero_text">Um launcher e um cliente no mesmo sítio. Escolhes a versão, juntas os mods e entras no teu mundo.</p>
+    <p class="act">
+      <a class="button" href="https://github.com/QuixLauncher/quix-releases/releases/latest/download/QuixClient-setup.exe" data-t="hero_get">Transferir para Windows</a>
+      <span data-t="hero_note">Grátis. Windows 10 e 11, 24 MB.</span>
+    </p>
+  </div>
+</section>
+
+<section class="dive" id="jogo" aria-labelledby="dive-title">
+  <div class="dive-stage">
+    <div class="dive-window">
+      <img class="from" src="img/app-home.webp" width="2000" height="1250" alt="O início do launcher: a instância Sobrevivência pronta a jogar, os últimos mundos e o tempo de jogo da semana." data-alt="alt_home">
+      <img class="to" src="img/title.webp" width="1920" height="1080" alt="O menu do Minecraft com o Quix: letras grandes, a paisagem e o jogador com a sua skin." data-alt="alt_title">
+    </div>
+    <h2 class="dive-words" id="dive-title" data-t="dive_title">Carregas em Jogar.<br>O desenho continua.</h2>
+  </div>
+</section>
+
+<section class="menus" aria-labelledby="menus-title">
+  <div class="words">
+    <h2 id="menus-title" data-t="menus_title">Os menus do jogo, feitos de novo</h2>
+    <p data-t="menus_text">Tudo o que o Minecraft já fazia continua lá. Só que agora se lê bem e tem a cara do teu mundo.</p>
+  </div>
+  <ul class="strip" tabindex="0" aria-labelledby="menus-title">
+    <li><img src="img/players.webp" width="1920" height="1080" loading="lazy" alt="Quatro jogadores em fila com as suas skins, um deles escolhido." data-alt="alt_players"><h3 data-t="m1">Quem vai jogar?</h3><p data-t="m1p">Trocas de conta Microsoft ou de nick sem fechar o jogo.</p></li>
+    <li><img src="img/servers.webp" width="1920" height="1080" loading="lazy" alt="A lista de servidores com a paisagem do servidor escolhido ao fundo." data-alt="alt_servers"><h3 data-t="m2">Servidores</h3><p data-t="m2p">Vês a mensagem de cada um, quem lá está e a paisagem que lhe calhou.</p></li>
+    <li><img src="img/create.webp" width="1920" height="1080" loading="lazy" alt="Criar um mundo: nome, modo de jogo e opções num só ecrã." data-alt="alt_create"><h3 data-t="m3">Criar mundo</h3><p data-t="m3p">Nome, modo e opções num só ecrã.</p></li>
+    <li><img src="img/pause.webp" width="1920" height="1080" loading="lazy" alt="O menu de pausa sobre o jogo." data-alt="alt_pause"><h3 data-t="m4">Pausa</h3><p data-t="m4p">O jogo fica à vista. Os mods e o HUD estão a um clique.</p></li>
+  </ul>
+</section>
+
+<section class="hud" id="hud" aria-labelledby="hud-title">
+  <div class="hud-picture">
+    <img id="hud-play" src="img/hud-a.webp" width="1920" height="1080" loading="lazy" alt="A jogar num cerejal: imagens por segundo, bússola, efeitos, coordenadas e armadura nos cantos." data-alt="alt_hud">
+    <img id="hud-edit" src="img/editor.webp" width="1920" height="1080" alt="O editor do HUD: cada elemento arrasta-se para onde se quiser." data-alt="alt_editor" hidden>
+  </div>
+  <div class="hud-words">
+    <h2 id="hud-title" data-t="hud_title">O HUD fica onde o puseres</h2>
+    <div>
+      <p data-t="hud_text">25 elementos, seis aspetos e quatro conjuntos prontos. Arrastas, encaixa no sítio, e partilhas o teu com um código.</p>
+      <div class="switch" role="group" aria-labelledby="hud-title">
+        <button type="button" aria-pressed="true" data-show="hud-play" data-t="hud_play">A jogar</button>
+        <button type="button" aria-pressed="false" data-show="hud-edit" data-t="hud_edit">A editar</button>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Atmospheric Background Canvas (Zero scroll repaint jank) -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-aurora-top"></div>
-    <div class="ambient-nebula-right"></div>
-    <div class="ambient-glow-bottom"></div>
+<section class="launcher" id="launcher" aria-labelledby="launcher-title">
+  <div class="words">
+    <h2 id="launcher-title" data-t="launcher_title">Um launcher que se percebe à primeira</h2>
+  </div>
+  <div class="pair">
+    <img src="img/app-library.webp" width="2000" height="1250" loading="lazy" alt="A biblioteca com quatro instâncias, cada uma com a sua paisagem." data-alt="alt_library">
+    <div>
+      <h3 data-t="l1">Uma instância para cada coisa</h3>
+      <p data-t="l1p">Cada uma com os seus mods, mundos e versão, do 1.6.1 ao 26.3. O Java certo é descarregado sozinho.</p>
+    </div>
+  </div>
+  <div class="pair other">
+    <img src="img/app-explore.webp" width="2000" height="1250" loading="lazy" alt="A página Explorar com mods do Modrinth e filtros." data-alt="alt_explore">
+    <div>
+      <h3 data-t="l2">Mods e modpacks sem sair dali</h3>
+      <p data-t="l2p">Procuras no Modrinth e no CurseForge. Do Modrinth instalas com um clique, já com o que cada mod precisa.</p>
+    </div>
+  </div>
+  <div class="pair">
+    <img src="img/app-accounts.webp" width="2000" height="1250" loading="lazy" alt="A página da conta com três jogadores e as suas skins." data-alt="alt_accounts">
+    <div>
+      <h3 data-t="l3">As tuas contas, com a skin de cada uma</h3>
+      <p data-t="l3p">Juntas várias contas Microsoft, e nicks para jogar sozinho ou em LAN. Mudas de skin e de capa no mesmo sítio.</p>
+    </div>
+  </div>
+  <ul class="also">
+    <li data-t="a1">Fabric, Quilt, NeoForge e Forge</li>
+    <li data-t="a2">Traz instâncias de outros launchers</li>
+    <li data-t="a3">Volta direto ao último mundo ou servidor</li>
+    <li data-t="a4">Mostra quanto jogaste esta semana</li>
+    <li data-t="a5">Atualiza-se sozinho</li>
+    <li data-t="a6">Em português e em inglês</li>
+  </ul>
+</section>
+
+<section class="speed" aria-labelledby="speed-title">
+  <div class="words">
+    <h2 id="speed-title" data-t="speed_title">Mais do dobro das imagens por segundo</h2>
+    <p data-t="speed_text">O Quix junta seis mods de desempenho que funcionam bem juntos. Um clique e estão na tua instância.</p>
+  </div>
+  <dl class="bars">
+    <div><dt data-t="speed_before">Minecraft sem mods</dt><dd style="--n:43.1%">315 FPS</dd></div>
+    <div class="ours"><dt data-t="speed_after">Com o conjunto do Quix</dt><dd style="--n:100%">731 FPS</dd></div>
+  </dl>
+  <p class="foot" data-t="speed_foot">Medido a 13 de dezembro de 2026 com 250 criaturas no ecrã: Minecraft 26.2, RTX 2060, 1080p, 20 chunks, sem shaders. O resultado muda de PC para PC.</p>
+</section>
+
+<section class="night">
+  <div class="own">
+    <h2 data-t="own_title">O que é teu fica contigo</h2>
+    <div>
+      <p data-t="own1">Sem anúncios, e sem seguir o que fazes.</p>
+      <p data-t="own2">Entras sempre na página da Microsoft. O Quix nunca vê a tua palavra-passe.</p>
+      <p data-t="own3">Se algo falhar, perguntamos antes de enviar o erro e mostramos o que vai. Nunca leva o teu nome, pastas, servidores ou conversas.</p>
+      <p data-t="own4">Num servidor, os outros jogadores com Quix veem que também usas. Desligas isso quando quiseres.</p>
+    </div>
   </div>
 
-  <!-- Global Sticky Navigation -->
-  <header class="site-nav">
-    <div class="container nav-layout">
-      
-      <!-- Brand Lockup -->
-      <a href="#top" class="brand-logo" aria-label="Quix Home" data-i18n-attr="aria-label:nav_brand_aria">
-        <div class="brand-symbol">
-          <img src="./quix-icon-64.png" srcset="./quix-icon-64.png 1x, ./Quix%20Icon.png 2x" alt="Quix official icon" width="34" height="34">
-        </div>
-        <span class="brand-text">Quix</span>
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav aria-label="Main navigation">
-        <ul class="nav-links-list">
-          <li><a href="#reveal" data-i18n="nav_reveal">Product Reveal</a></li>
-          <li><a href="#organization" data-i18n="nav_instances">Instances</a></li>
-          <li><a href="#discovery" data-i18n="nav_discovery">Discovery</a></li>
-          <li><a href="#control" data-i18n="nav_control">Control</a></li>
-          <li><a href="#roadmap" data-i18n="nav_roadmap">Development</a></li>
-        </ul>
-      </nav>
-
-      <!-- Nav Actions -->
-      <div class="nav-actions">
-        <div class="status-badge" title="Early design & architecture stage" data-i18n-attr="title:nav_status_title">
-          <span class="indicator-pulse"></span>
-          <span data-i18n="nav_status">In Planning · Windows First</span>
-        </div>
-
-        <!-- Modern Animated Language Switcher (EN | PT) -->
-        <div class="lang-switcher" role="group" aria-label="Language selector" data-active="en">
-          <button type="button" class="lang-btn active" data-lang="en" aria-label="Switch to English" aria-pressed="true">
-            <span class="lang-code">EN</span>
-          </button>
-          <button type="button" class="lang-btn" data-lang="pt" aria-label="Mudar para Português" aria-pressed="false">
-            <span class="lang-code">PT</span>
-          </button>
-          <span class="lang-pill-glider" aria-hidden="true"></span>
-        </div>
-
-        <a href="https://github.com/QuixLauncher" target="_blank" rel="noopener noreferrer" class="btn-nav-github" aria-label="View Quix on GitHub" data-i18n-attr="aria-label:nav_github_aria">
-          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
-            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
-          </svg>
-          <span data-i18n="nav_github">GitHub ↗</span>
-        </a>
-
-        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-          ☰
-        </button>
-      </div>
-
+  <div class="faq" id="perguntas">
+    <h2 data-t="faq_title">Perguntas</h2>
+    <div>
+      <details><summary data-t="q1">Preciso de ter o Minecraft?</summary><p data-t="q1p">Sim. Entras com uma conta Microsoft que tenha o Minecraft Java.</p></details>
+      <details><summary data-t="q2">O Windows diz que protegeu o PC. É normal?</summary><p data-t="q2p">Sim, por enquanto. O instalador ainda não tem uma assinatura paga, por isso o Windows avisa. Carrega em Mais informações e depois em Executar mesmo assim.</p></details>
+      <details><summary data-t="q3">Em que versões tenho os menus e o HUD do Quix?</summary><p data-t="q3p">Em instâncias Fabric do Minecraft 26.3, 26.2 e 1.21.11. No 1.21.1 tens uma versão mais simples do HUD. As outras versões abrem com os menus normais do Minecraft.</p></details>
+      <details><summary data-t="q4">Funciona com os mods que já uso?</summary><p data-t="q4p">Testámos com 60 mods ao mesmo tempo, incluindo Sodium, Iris, Replay Mod e os mapas do Xaero. Se algum falhar, o launcher pergunta se nos podes enviar o erro.</p></details>
+      <details><summary data-t="q5">Há para Mac ou Linux?</summary><p data-t="q5p">Ainda não. Por agora é só para Windows 10 e 11.</p></details>
     </div>
-  </header>
-
-  <main id="top">
-
-    <!-- ====================================================================
-         SECTION 1: IMMERSIVE HERO (Product-Centric)
-         ==================================================================== -->
-    <section class="hero-section">
-      <div class="container hero-editorial">
-        
-        <div class="hero-brand-emblem">
-          <img src="./Quix Icon.png" alt="Quix 3D Logo" class="hero-brand-artwork" width="76" height="76">
-        </div>
-
-        <div class="section-eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span data-i18n="hero_eyebrow">A Free Minecraft Java Edition Launcher for Windows</span>
-        </div>
-
-        <h1 class="hero-headline" data-i18n-html="hero_headline">
-          Your Minecraft.<br>
-          <span class="text-gradient">Your way.</span>
-        </h1>
-
-        <p class="hero-copy" data-i18n="hero_copy">
-          A fresh, elegant home for your Minecraft Java setups. Quix is a free Minecraft launcher currently in planning and early development for Windows.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#reveal" class="btn btn-primary">
-            <span data-i18n="hero_cta_explore">Explore the Vision</span>
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414Z" clip-rule="evenodd"/>
-            </svg>
-          </a>
-
-          <a href="https://github.com/QuixLauncher" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            <span data-i18n="hero_cta_github">View GitHub Organization</span>
-            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <path d="M11 3a1 1 0 1 0 0 2h2.586l-6.293 6.293a1 1 0 1 0 1.414 1.414L15 6.414V9a1 1 0 1 0 2 0V4a1 1 0 0 0-1-1h-5Z"/>
-              <path d="M5 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3a1 1 0 1 0-2 0v3H5V7h3a1 1 0 0 0 0-2H5Z"/>
-            </svg>
-          </a>
-        </div>
-
-        <div class="hero-meta-strip">
-          <span><span class="check-icon">✓</span> <span data-i18n="hero_meta_free">Free & Independent</span></span>
-          <span><span class="check-icon">✓</span> <span data-i18n="hero_meta_windows">Windows First</span></span>
-          <span><span class="check-icon">✓</span> <span data-i18n="hero_meta_sandboxed">Sandboxed Instances</span></span>
-          <span><span class="check-icon">✓</span> <span data-i18n="hero_meta_curseforge">Modrinth & Planned CurseForge*</span></span>
-        </div>
-
-        <!-- Grand Product Mockup Window -->
-        <div class="hero-product-viewport" id="hero-desktop">
-          <div class="desktop-window">
-            
-            <!-- Window Title Bar (Windows Native Fluent Style) -->
-            <div class="window-titlebar">
-              <div class="window-title-left">
-                <div class="window-brand-lockup">
-                  <img src="./quix-icon-32.png" alt="Quix" class="window-app-icon" width="16" height="16">
-                  <span class="window-app-name" data-i18n="mock_titlebar_title">Quix (Concept Preview - Windows Build)</span>
-                </div>
-                <div class="window-breadcrumb">
-                  <span class="bc-sep">//</span> <span data-i18n="nav_instances">instances</span> <span class="bc-sep">//</span> <strong id="hero-breadcrumb-target">atmospheric-horizons</strong>
-                </div>
-              </div>
-              <div class="window-title-center">
-                <div class="window-status-capsule">
-                  <span class="status-dot-green"></span>
-                  <span data-i18n="nav_status">Windows Shell · In Planning</span>
-                </div>
-              </div>
-              <div class="window-controls-win" aria-hidden="true">
-                <span class="win-btn win-min" title="Minimize">
-                  <svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg>
-                </span>
-                <span class="win-btn win-max" title="Maximize">
-                  <svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor"/></svg>
-                </span>
-                <span class="win-btn win-close" title="Close">
-                  <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8m0-8L1 9" stroke="currentColor" stroke-width="1.2"/></svg>
-                </span>
-              </div>
-            </div>
-
-            <!-- Workspace Grid -->
-            <div class="app-workspace-grid">
-              
-              <!-- Left Sidebar -->
-              <aside class="app-nav-rail">
-                <div>
-                  <!-- Sidebar Product Lockup -->
-                  <div class="app-sidebar-header">
-                    <div class="app-sidebar-brand">
-                      <img src="./quix-icon-64.png" alt="Quix official icon" class="app-sidebar-icon" width="22" height="22">
-                      <span class="app-sidebar-brand-name">Quix</span>
-                    </div>
-                    <span class="app-channel-tag">Windows</span>
-                  </div>
-
-                  <div class="app-rail-label" data-i18n="footer_col_nav">Navigation</div>
-                  <ul class="app-menu-items">
-                    <li>
-                      <button class="app-tab-action active" type="button" data-mock-tab="view-instances">
-                        <span class="tab-group-lead">
-                          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M7 3a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2H7ZM4 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/></svg>
-                          <span data-i18n="mock_nav_instances">Library</span>
-                        </span>
-                        <span class="tab-tag-badge">3</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="app-tab-action" type="button" data-mock-tab="view-discovery">
-                        <span class="tab-group-lead">
-                          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm1 11H9v-2h2v2Zm0-4H9V5h2v4Z"/></svg>
-                          <span data-i18n="mock_nav_discover">Discover</span>
-                        </span>
-                        <span class="tab-tag-badge" style="color: var(--emerald);">Hub</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="app-tab-action" type="button" data-mock-tab="view-controls">
-                        <span class="tab-group-lead">
-                          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 0 1-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 0 1 .947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 0 1 2.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 0 1 2.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 0 1 .947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 0 1-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 0 1-2.287-.947ZM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd"/></svg>
-                          <span data-i18n="mock_nav_engine">System</span>
-                        </span>
-                        <span class="tab-tag-badge" style="color: var(--amber);">Java</span>
-                      </button>
-                    </li>
-                  </ul>
-
-                  <!-- Pinned Profiles List with Authentic Minecraft Voxel Cubes -->
-                  <div class="app-rail-label" style="margin-top: 26px;" data-i18n="mock_rail_recent">Recent Instances</div>
-                  <ul class="sidebar-instances-pinned">
-                    <li>
-                      <button class="pinned-instance-row active" type="button" data-name="Atmospheric Horizons" data-loader="NEOFORGE 21.1" data-mc="Minecraft 1.21.1" data-mods="84 Mods" data-playtime="48.5h">
-                        <svg class="voxel-cube-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                          <polygon points="10,2 18,6.5 10,11 2,6.5" fill="#3D5A45"/>
-                          <polygon points="2,6.5 10,11 10,19 2,14.5" fill="#2B1F1D"/>
-                          <polygon points="10,11 18,6.5 18,14.5 10,19" fill="#E5484D"/>
-                        </svg>
-                        <span>Atmospheric Horizons</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="pinned-instance-row" type="button" data-name="Create: Steam & Rails" data-loader="FORGE 47.3" data-mc="Minecraft 1.20.1" data-mods="126 Mods" data-playtime="114.2h">
-                        <svg class="voxel-cube-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                          <polygon points="10,2 18,6.5 10,11 2,6.5" fill="#F59E0B"/>
-                          <polygon points="2,6.5 10,11 10,19 2,14.5" fill="#B45309"/>
-                          <polygon points="10,11 18,6.5 18,14.5 10,19" fill="#78350F"/>
-                        </svg>
-                        <span>Create: Steam & Rails</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="pinned-instance-row" type="button" data-name="Speedrun Practice" data-loader="FABRIC 0.16" data-mc="Minecraft 1.21.1" data-mods="12 Mods" data-playtime="18.0h">
-                        <svg class="voxel-cube-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                          <polygon points="10,2 18,6.5 10,11 2,6.5" fill="#2DD4BF"/>
-                          <polygon points="2,6.5 10,11 10,19 2,14.5" fill="#0F766E"/>
-                          <polygon points="10,11 18,6.5 18,14.5 10,19" fill="#134E4A"/>
-                        </svg>
-                        <span>Speedrun Practice</span>
-                      </button>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="sidebar-engine-metrics">
-                  <div class="metrics-title">
-                    <span data-i18n="mock_rail_storage">Memory Allocation</span>
-                    <span style="color: var(--accent-red-soft); font-weight: 700;">6.0 GB</span>
-                  </div>
-                  <div class="metrics-meter-track">
-                    <div class="metrics-meter-fill"></div>
-                  </div>
-                </div>
-              </aside>
-
-              <!-- App Stage Content Viewport -->
-              <div class="app-stage-view">
-                
-                <!-- VIEW 1: INSTANCES -->
-                <div class="app-view-panel active" id="view-instances">
-                  
-                  <!-- Master Instance Hero Banner (Minecraft Voxel Twilight Horizon) -->
-                  <div class="instance-hero-banner">
-                    <div class="scenic-landscape-art">
-                      <img src="./instance-banner-taiga.png" alt="Minecraft Taiga landscape" class="banner-taiga-img" width="1200" height="400">
-                      <div class="scenic-veil-overlay"></div>
-                      <div class="banner-voxel-hud">
-                        <span class="hud-coords">XYZ: -248.5 / 72.0 / 1032.4</span>
-                        <span class="hud-biome" data-i18n="mock_hud_biome">Taiga Highlands · 60 FPS</span>
-                      </div>
-                    </div>
-
-                    <div class="banner-content-layout">
-                      <div class="banner-meta-col">
-                        <div class="banner-tags-row">
-                          <span class="loader-badge-pill" id="hero-loader-tag">NEOFORGE 21.1</span>
-                          <span class="mc-version-label" id="hero-mc-ver">Minecraft 1.21.1</span>
-                          <span class="mc-version-label">•</span>
-                          <span class="mc-version-label">Java 21</span>
-                        </div>
-                        <h2 class="banner-instance-title" id="hero-instance-title">Atmospheric Horizons</h2>
-                        <div class="banner-stats-row">
-                          <span id="hero-mods-count">84 Mods Active</span>
-                          <span>•</span>
-                          <span>Complementary Reimagined Shaders</span>
-                          <span>•</span>
-                          <span id="hero-playtime">48.5h Logged</span>
-                        </div>
-                      </div>
-
-                      <button class="btn-launch-hero" type="button" aria-label="Launch Minecraft instance">
-                        <span class="launch-ready-pulse" aria-hidden="true"></span>
-                        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84Z"/></svg>
-                        <span data-i18n="mock_btn_launch">Launch Instance</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Lower Split: Installed Mods & Sandbox Specs -->
-                  <div class="instance-lower-grid">
-                    
-                    <!-- Left: Mod Tray with interactive switches -->
-                    <div class="content-subcard">
-                      <div class="subcard-head">
-                        <span data-i18n="mock_tray_title">Installed Mod Tray</span>
-                        <span class="meta-pill" data-i18n="mock_tray_manage">Interactive Preview</span>
-                      </div>
-                      <ul class="mods-checklist">
-                        <li class="mod-check-item">
-                          <div class="mod-info-group">
-                            <span class="mod-status-indicator"></span>
-                            <div>
-                              <div class="mod-item-name">Sodium Rendering Engine</div>
-                              <div class="mod-item-loader" data-i18n="mock_mod1_desc">Optimized Graphics Pipeline</div>
-                            </div>
-                          </div>
-                          <div class="toggle-switch" role="checkbox" aria-checked="true" tabindex="0"></div>
-                        </li>
-                        <li class="mod-check-item">
-                          <div class="mod-info-group">
-                            <span class="mod-status-indicator"></span>
-                            <div>
-                              <div class="mod-item-name">Iris Shader Pipeline</div>
-                              <div class="mod-item-loader" data-i18n="mock_mod2_desc">Shaderpack Compatibility Layer</div>
-                            </div>
-                          </div>
-                          <div class="toggle-switch" role="checkbox" aria-checked="true" tabindex="0"></div>
-                        </li>
-                        <li class="mod-check-item">
-                          <div class="mod-info-group">
-                            <span class="mod-status-indicator"></span>
-                            <div>
-                              <div class="mod-item-name">Create Mod (Mechanical Kinetics)</div>
-                              <div class="mod-item-loader" data-i18n="mock_mod3_desc">Rotational Automation Systems</div>
-                            </div>
-                          </div>
-                          <div class="toggle-switch" role="checkbox" aria-checked="true" tabindex="0"></div>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <!-- Right: Sandbox Isolation Specs -->
-                    <div class="content-subcard">
-                      <div class="subcard-head">
-                        <span data-i18n="mock_specs_title">Instance Sandbox Specs</span>
-                        <span class="meta-pill" style="color: var(--emerald);" data-i18n="mock_specs_pill_isolated">Isolated</span>
-                      </div>
-                      <div class="spec-detail-row">
-                        <span class="spec-label" data-i18n="mock_specs_container">File Container</span>
-                        <span class="spec-value">/instances/atmospheric/</span>
-                      </div>
-                      <div class="spec-detail-row">
-                        <span class="spec-label" data-i18n="mock_specs_java">Java Version</span>
-                        <span class="spec-value">Temurin OpenJDK 21</span>
-                      </div>
-                      <div class="spec-detail-row">
-                        <span class="spec-label" data-i18n="mock_specs_world">World Storage</span>
-                        <span class="spec-value">/saves/horizons-world/</span>
-                      </div>
-                      <div class="spec-detail-row">
-                        <span class="spec-label" data-i18n="mock_specs_shaders">Active Shaders</span>
-                        <span class="spec-value">Complementary v5.2</span>
-                      </div>
-                    </div>
-
-                  </div>
-
-                </div>
-
-                <!-- VIEW 2: DISCOVERY HUB PREVIEW -->
-                <div class="app-view-panel" id="view-discovery">
-                  <div class="discovery-search-header" style="border-radius: var(--radius-md); margin-bottom: 20px;">
-                    <div class="discovery-search-input">
-                      <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd"/></svg>
-                      <span data-i18n="mock_disc_search_ph">Search mods, shaders, and modpacks...</span>
-                    </div>
-                    <div class="discovery-filter-pills">
-                      <button class="filter-pill-btn active" type="button" data-i18n="mock_disc_filter_all">All</button>
-                      <button class="filter-pill-btn" type="button" data-i18n="mock_disc_filter_mods">Mods</button>
-                      <button class="filter-pill-btn" type="button" data-i18n="mock_disc_filter_packs">Modpacks</button>
-                      <button class="filter-pill-btn" type="button" data-i18n="mock_disc_filter_shaders">Shaders</button>
-                    </div>
-                  </div>
-
-                  <div class="mockup-two-col-grid">
-                    <div class="content-subcard">
-                      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                        <h4 style="font-weight: 700; color: #FFF; font-size: 0.95rem;">Sodium</h4>
-                        <span class="provider-source-tag tag-modrinth">Modrinth</span>
-                      </div>
-                      <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;"><span data-i18n="mock_disc_sodium_summary">Modern rendering engine replacing vanilla graphics code for smooth frame rates.</span></p>
-                      <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); border-top: 1px solid var(--border-hairline); padding-top: 10px;"><span data-i18n="mock_disc_sodium_compat">Compatible with NeoForge & Fabric</span></div>
-                    </div>
-
-                    <div class="content-subcard">
-                      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                        <h4 style="font-weight: 700; color: #FFF; font-size: 0.95rem;">Create Mod</h4>
-                        <span class="provider-source-tag tag-curseforge">Planned CurseForge*</span>
-                      </div>
-                      <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;"><span data-i18n="mock_disc_create_summary">Aesthetic technology, rotational energy, automation gearboxes, and trains.</span></p>
-                      <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); border-top: 1px solid var(--border-hairline); padding-top: 10px;"><span data-i18n="mock_disc_create_compat">Planned CurseForge API integration (Subject to approval)</span></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- VIEW 3: SYSTEM & JAVA CONTROLS -->
-                <div class="app-view-panel" id="view-controls">
-                  <div class="mockup-two-col-grid">
-                    <div class="content-subcard">
-                      <div class="subcard-head">
-                        <span data-i18n="mock_ctrl_java_title">Smart Java Management</span>
-                        <span class="meta-pill" style="color: var(--amber);" data-i18n="mock_ctrl_java_pill">Automatic</span>
-                      </div>
-                      <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;" data-i18n="mock_ctrl_java_desc">
-                        Designed to automatically detect and match verified OpenJDK builds for your loader version, reducing manual path configuration.
-                      </p>
-                      <div class="spec-detail-row">
-                        <span class="spec-label" data-i18n="mock_ctrl_java_pinned">Pinned Runtime</span>
-                        <span class="spec-value">Eclipse Temurin 21.0.4</span>
-                      </div>
-                      <div class="spec-detail-row">
-                        <span class="spec-label" data-i18n="mock_ctrl_java_compat">Legacy Compatibility</span>
-                        <span class="spec-value" data-i18n="mock_ctrl_java_compat_val">Java 8 & Java 17 Supported</span>
-                      </div>
-                    </div>
-
-                    <div class="content-subcard">
-                      <div class="subcard-head">
-                        <span data-i18n="mock_ctrl_snapshot_title">Safe Updates & Snapshots</span>
-                        <span class="meta-pill" style="color: var(--emerald);" data-i18n="mock_ctrl_snapshot_pill">Protected</span>
-                      </div>
-                      <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;" data-i18n="mock_ctrl_snapshot_desc">
-                        Local snapshots capture your exact mod and configuration state before updates, making rollbacks straightforward if an experimental mod update fails to launch.
-                      </p>
-                      <div class="spec-detail-row">
-                        <span class="spec-label" data-i18n="mock_ctrl_snapshot_label">Pre-Update Snapshot</span>
-                        <span class="spec-value" style="color: var(--emerald);" data-i18n="mock_ctrl_snapshot_val">Enabled</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 2: PRODUCT REVEAL (The Desktop Canvas)
-         ==================================================================== -->
-    <section class="section-spacing reveal-showcase-wrap" id="reveal">
-      <div class="container">
-        
-        <div class="section-header center">
-          <div class="section-eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span data-i18n="reveal_eyebrow">Unveiling the Experience</span>
-          </div>
-          <h2 class="section-title" data-i18n-html="reveal_title">
-            Built like a modern tool.<br>
-            <em>Not an advertisement board.</em>
-          </h2>
-          <p class="section-description" data-i18n="reveal_desc">
-            The desktop experience is designed around three focused spaces: an isolated library for your worlds, a clean discovery hub for community content, and an intuitive system panel.
-          </p>
-        </div>
-
-        <div class="reveal-pillars-grid">
-          
-          <!-- Pillar 1 -->
-          <div class="reveal-feature-col">
-            <div class="reveal-col-header">
-              <div class="reveal-step-num" data-i18n="reveal_p1_step">01 // THE LIBRARY</div>
-              <h3 class="reveal-col-title" data-i18n="reveal_p1_title">Every world in its own sandbox</h3>
-              <p class="reveal-col-body" style="margin-top: 12px;" data-i18n="reveal_p1_body">
-                Keep your vanilla survival, tech modpacks, and speedrun setups completely separate. Isolated instance directories help protect against mod conflicts, separate your options, and preserve your custom keybinds.
-              </p>
-            </div>
-            <div class="reveal-visual-box">
-              <span data-i18n="reveal_p1_tag_left">Instance Isolation</span>
-              <span class="reveal-badge-tag" data-i18n="reveal_p1_tag_right">Dedicated Sandboxes</span>
-            </div>
-          </div>
-
-          <!-- Pillar 2 -->
-          <div class="reveal-feature-col">
-            <div class="reveal-col-header">
-              <div class="reveal-step-num" data-i18n="reveal_p2_step">02 // DISCOVERY</div>
-              <h3 class="reveal-col-title" data-i18n="reveal_p2_title">Content discovery brought together</h3>
-              <p class="reveal-col-body" style="margin-top: 12px;" data-i18n="reveal_p2_body">
-                Explore community mods, shaders, and resource packs through Modrinth and planned CurseForge* support, without juggling dozens of suspicious browser tabs.
-              </p>
-            </div>
-            <div class="reveal-visual-box">
-              <span data-i18n="reveal_p2_tag_left">Ecosystems</span>
-              <span class="reveal-badge-tag" data-i18n="reveal_p2_tag_right">Modrinth + Planned CurseForge*</span>
-            </div>
-          </div>
-
-          <!-- Pillar 3 -->
-          <div class="reveal-feature-col">
-            <div class="reveal-col-header">
-              <div class="reveal-step-num" data-i18n="reveal_p3_step">03 // CONTROL</div>
-              <h3 class="reveal-col-title" data-i18n="reveal_p3_title">Smart runtimes, simplified</h3>
-              <p class="reveal-col-body" style="margin-top: 12px;" data-i18n="reveal_p3_body">
-                Designed to automatically detect and match the recommended OpenJDK version for your Minecraft release, helping you avoid manual environment path errors.
-              </p>
-            </div>
-            <div class="reveal-visual-box">
-              <span data-i18n="reveal_p3_tag_left">Java Management</span>
-              <span class="reveal-badge-tag" data-i18n="reveal_p3_tag_right">Auto-Provisioned</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 3: YOUR GAME, ORGANIZED (Instance Management)
-         ==================================================================== -->
-    <section class="section-spacing" id="organization">
-      <div class="container">
-        
-        <div class="editorial-instances-grid">
-          
-          <!-- Editorial Narrative -->
-          <div class="editorial-instances-text">
-            <div class="section-eyebrow">
-              <span class="eyebrow-dot"></span>
-              <span data-i18n="inst_eyebrow">Instance Management</span>
-            </div>
-            <h2 class="section-title" data-i18n-html="inst_title">
-              Your game.<br>
-              <em>Organized with precision.</em>
-            </h2>
-            <p class="section-description" data-i18n="inst_desc">
-              Different worlds have completely different requirements. Quix makes it effortless to create and maintain independent installations across Vanilla, Fabric, Forge, NeoForge, and Quilt.
-            </p>
-
-            <div class="editorial-distinction-box">
-              <div class="distinction-headline">
-                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a1 1 0 0 0 0 2v3a1 1 0 0 0 1 1h1a1 1 0 1 0 0-2v-3a1 1 0 0 0-1-1H9Z" clip-rule="evenodd"/></svg>
-                <span data-i18n="inst_dist_headline">Core Product Distinction</span>
-              </div>
-              <p class="distinction-prose" data-i18n-html="inst_dist_prose">
-                <strong>Mods</strong> can be added directly into your existing compatible instances.<br>
-                <strong>Modpacks</strong> are complete installations and automatically generate new independent instances with their required loaders and runtime settings.
-              </p>
-            </div>
-          </div>
-
-          <!-- Multi-Instance Stack Visual Showcase -->
-          <div class="instance-cards-stack">
-            
-            <div class="instance-card-row featured">
-              <div class="instance-lead-info">
-                <svg class="voxel-cube-icon" viewBox="0 0 20 20" width="24" height="24" aria-hidden="true">
-                  <polygon points="10,2 18,6.5 10,11 2,6.5" fill="#3D5A45"/>
-                  <polygon points="2,6.5 10,11 10,19 2,14.5" fill="#2B1F1D"/>
-                  <polygon points="10,11 18,6.5 18,14.5 10,19" fill="#E5484D"/>
-                </svg>
-                <div class="instance-names-group">
-                  <h4>Atmospheric Horizons</h4>
-                  <p>NeoForge 21.1 • Minecraft 1.21.1 • 84 Mods • Complementary Shaders</p>
-                </div>
-              </div>
-              <div class="instance-quick-action">
-                <span data-i18n="inst_btn_play">Play Instance →</span>
-              </div>
-            </div>
-
-            <div class="instance-card-row instance-create">
-              <div class="instance-lead-info">
-                <svg class="voxel-cube-icon" viewBox="0 0 20 20" width="24" height="24" aria-hidden="true">
-                  <polygon points="10,2 18,6.5 10,11 2,6.5" fill="#F59E0B"/>
-                  <polygon points="2,6.5 10,11 10,19 2,14.5" fill="#B45309"/>
-                  <polygon points="10,11 18,6.5 18,14.5 10,19" fill="#78350F"/>
-                </svg>
-                <div class="instance-names-group">
-                  <h4>Create: Steam & Rails</h4>
-                  <p>Forge 47.3 • Minecraft 1.20.1 • 126 Mods • Kinetic Automation</p>
-                </div>
-              </div>
-              <div class="instance-quick-action" style="color: var(--text-secondary);">
-                <span data-i18n="inst_btn_ready">Launch Ready</span>
-              </div>
-            </div>
-
-            <div class="instance-card-row instance-speedrun">
-              <div class="instance-lead-info">
-                <svg class="voxel-cube-icon" viewBox="0 0 20 20" width="24" height="24" aria-hidden="true">
-                  <polygon points="10,2 18,6.5 10,11 2,6.5" fill="#2DD4BF"/>
-                  <polygon points="2,6.5 10,11 10,19 2,14.5" fill="#0F766E"/>
-                  <polygon points="10,11 18,6.5 18,14.5 10,19" fill="#134E4A"/>
-                </svg>
-                <div class="instance-names-group">
-                  <h4>Speedrun Practice</h4>
-                  <p>Fabric 0.16 • Minecraft 1.21.1 • 12 Mods • Fast Reset</p>
-                </div>
-              </div>
-              <div class="instance-quick-action" style="color: var(--text-secondary);">
-                <span>Launch Ready</span>
-              </div>
-            </div>
-
-            <div class="instance-card-row instance-vanilla">
-              <div class="instance-lead-info">
-                <svg class="voxel-cube-icon" viewBox="0 0 20 20" width="24" height="24" aria-hidden="true">
-                  <polygon points="10,2 18,6.5 10,11 2,6.5" fill="#5E8E3E"/>
-                  <polygon points="2,6.5 10,11 10,19 2,14.5" fill="#866043"/>
-                  <polygon points="10,11 18,6.5 18,14.5 10,19" fill="#6B4C35"/>
-                </svg>
-                <div class="instance-names-group">
-                  <h4>Pure Vanilla Survival</h4>
-                  <p>Official Release • Minecraft 1.21.4 • Unmodified • Seed: 84920419</p>
-                </div>
-              </div>
-              <div class="instance-quick-action" style="color: var(--text-secondary);">
-                <span>Launch Ready</span>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 4: DISCOVER MORE (Content Discovery Interface)
-         ==================================================================== -->
-    <section class="section-spacing" id="discovery" style="background: radial-gradient(ellipse at 50% 0%, rgba(22, 27, 34, 0.6) 0%, transparent 60%);">
-      <div class="container">
-        
-        <div class="section-header center">
-          <div class="section-eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span data-i18n="disc_eyebrow">Content Discovery</span>
-          </div>
-          <h2 class="section-title" data-i18n-html="disc_title">
-            Discover more.<br>
-            <em>Without leaving your launcher.</em>
-          </h2>
-          <p class="section-description" data-i18n="disc_desc">
-            Explore mods, modpacks, shaders and resource packs through an integrated discovery interface with category filters and clear dependency checks.
-          </p>
-        </div>
-
-        <!-- Content Discovery Canvas Component -->
-        <div class="discovery-showcase-container">
-          
-          <div class="discovery-search-header">
-            <div class="discovery-search-input">
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd"/></svg>
-              <span data-i18n="disc_search_ph">Search community projects by title, author or category...</span>
-            </div>
-
-            <div class="discovery-filter-pills">
-              <button class="filter-pill-btn active" type="button" data-filter="all" data-i18n="disc_filter_all">All Content</button>
-              <button class="filter-pill-btn" type="button" data-filter="mods" data-i18n="disc_filter_mods">Mods</button>
-              <button class="filter-pill-btn" type="button" data-filter="modpacks" data-i18n="disc_filter_modpacks">Modpacks</button>
-              <button class="filter-pill-btn" type="button" data-filter="shaders" data-i18n="disc_filter_shaders">Shaders</button>
-              <button class="filter-pill-btn" type="button" data-filter="resourcepacks" data-i18n="disc_filter_resourcepacks">Resource Packs</button>
-            </div>
-          </div>
-
-          <div class="discovery-results-grid">
-            
-            <!-- Project 1 -->
-            <div class="discovery-project-card" data-category="mods">
-              <div>
-                <div class="project-card-top">
-                  <div class="project-icon-square">⚡</div>
-                  <span class="provider-source-tag tag-modrinth">Modrinth</span>
-                </div>
-                <h4 class="project-card-title">Sodium</h4>
-                <p class="project-card-summary" data-i18n="disc_sodium_summary">
-                  Modern graphics rendering engine replacing the vanilla pipeline to drastically improve frame rates and reduce stuttering.
-                </p>
-              </div>
-              <div class="project-card-action-bar">
-                <span>NeoForge & Fabric</span>
-                <span class="btn-install-target" data-i18n="disc_add_btn">Add to Instance +</span>
-              </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="discovery-project-card" data-category="shaders">
-              <div>
-                <div class="project-card-top">
-                  <div class="project-icon-square">🔮</div>
-                  <span class="provider-source-tag tag-modrinth">Modrinth</span>
-                </div>
-                <h4 class="project-card-title">Iris Shaders</h4>
-                <p class="project-card-summary" data-i18n="disc_iris_summary">
-                  Modern shaderpack loader compatible with existing OptiFine shader packs with smooth chunk compilation.
-                </p>
-              </div>
-              <div class="project-card-action-bar">
-                <span>Fabric & NeoForge</span>
-                <span class="btn-install-target">Add to Instance +</span>
-              </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="discovery-project-card" data-category="mods">
-              <div>
-                <div class="project-card-top">
-                  <div class="project-icon-square">⚙️</div>
-                  <span class="provider-source-tag tag-curseforge">Planned CurseForge*</span>
-                </div>
-                <h4 class="project-card-title">Create Mod</h4>
-                <p class="project-card-summary" data-i18n="disc_create_summary">
-                  Aesthetic machinery, rotational kinetics, and mechanical automation systems for builders and engineers.
-                </p>
-              </div>
-              <div class="project-card-action-bar">
-                <span>Forge & NeoForge</span>
-                <span class="btn-install-target">Add to Instance +</span>
-              </div>
-            </div>
-
-            <!-- Project 4 -->
-            <div class="discovery-project-card" data-category="modpacks">
-              <div>
-                <div class="project-card-top">
-                  <div class="project-icon-square">📦</div>
-                  <span class="provider-source-tag tag-modrinth">Modrinth</span>
-                </div>
-                <h4 class="project-card-title">Fabulously Optimized</h4>
-                <p class="project-card-summary" data-i18n="disc_fab_summary">
-                  Curated performance and graphics modpack focused on maximizing frame rates with vanilla parity.
-                </p>
-              </div>
-              <div class="project-card-action-bar">
-                <span>Modpack (Complete)</span>
-                <span class="btn-install-target" data-i18n="disc_create_pack_btn">Create New Instance +</span>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="discovery-legal-callout">
-            <span data-i18n="disc_legal_callout">Integration notice: Modrinth API and planned CurseForge API connectivity are subject to developer platform approval, relevant terms, and API availability.</span>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-red-soft);" data-i18n="disc_legal_badge">Planned · Subject to Approval</span>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 5: EVERYTHING UNDER CONTROL (Smart Essentials)
-         ==================================================================== -->
-    <section class="section-spacing" id="control">
-      <div class="container">
-        
-        <div class="section-header">
-          <div class="section-eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span data-i18n="ctrl_eyebrow">System & Reliability</span>
-          </div>
-          <h2 class="section-title" data-i18n-html="ctrl_title">
-            Everything under control.<br>
-            <em>Without the complexity.</em>
-          </h2>
-          <p class="section-description" data-i18n="ctrl_desc">
-            Quix handles the technical overhead in the background so you can spend less time configuring directories and more time in your worlds.
-          </p>
-        </div>
-
-        <div class="controls-trio-grid">
-          
-          <!-- Control 1 -->
-          <div class="control-pillar-card">
-            <div>
-              <div class="control-pillar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-              </div>
-              <h3 class="control-pillar-title" data-i18n="ctrl_c1_title">Smart Java Selection</h3>
-              <p class="control-pillar-text" data-i18n="ctrl_c1_text">
-                Designed to automatically detect and suggest compatible OpenJDK builds for your instance loader (Java 8, 17, or 21), minimizing manual environment variable editing.
-              </p>
-            </div>
-            <div class="control-pillar-status">
-              <span data-i18n="ctrl_c1_status">✦ Planned automated runtime manager</span>
-            </div>
-          </div>
-
-          <!-- Control 2 -->
-          <div class="control-pillar-card">
-            <div>
-              <div class="control-pillar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              </div>
-              <h3 class="control-pillar-title" data-i18n="ctrl_c2_title">Custom Instance Settings</h3>
-              <p class="control-pillar-text" data-i18n="ctrl_c2_text">
-                Configure dedicated window resolutions, allocated memory thresholds, and separate game directories for each profile independently.
-              </p>
-            </div>
-            <div class="control-pillar-status">
-              <span data-i18n="ctrl_c2_status">✦ Planned per-instance controls</span>
-            </div>
-          </div>
-
-          <!-- Control 3 -->
-          <div class="control-pillar-card">
-            <div>
-              <div class="control-pillar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-              </div>
-              <h3 class="control-pillar-title" data-i18n="ctrl_c3_title">Safe Updates & Local Backups</h3>
-              <p class="control-pillar-text" data-i18n="ctrl_c3_text">
-                Manage updates with clear choices instead of unexpected overwrite prompts. Local snapshot backups help safeguard your configurations before testing experimental mods.
-              </p>
-            </div>
-            <div class="control-pillar-status">
-              <span data-i18n="ctrl_c3_status">✦ Planned snapshot vault</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 6: DEVELOPMENT (Project Roadmap)
-         ==================================================================== -->
-    <section class="section-spacing" id="roadmap" style="border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); background: radial-gradient(ellipse at 50% 100%, rgba(229, 72, 77, 0.08) 0%, transparent 65%);">
-      <div class="container">
-        
-        <div class="section-header center">
-          <div class="section-eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span data-i18n="road_eyebrow">Project Status</span>
-          </div>
-          <h2 class="section-title" data-i18n-html="road_title">
-            Planned with care.<br>
-            <em>One milestone at a time.</em>
-          </h2>
-          <p class="section-description" data-i18n="road_desc">
-            Quix is an independent project currently in early planning and architecture. While the launcher repository is private during this foundational stage, our roadmap, design iterations, and milestones are shared openly with the community.
-          </p>
-        </div>
-
-        <div class="development-roadmap-row">
-          
-          <!-- Phase 01 -->
-          <div class="roadmap-milestone-box current">
-            <div>
-              <div class="milestone-top-meta">
-                <span class="milestone-step-tag" data-i18n="road_m1_step">MILESTONE 01</span>
-                <span class="milestone-state-badge state-current-active" data-i18n="road_m1_badge">Current Phase</span>
-              </div>
-              <h3 class="milestone-name" data-i18n="road_m1_title">Design & Planning</h3>
-              <p class="milestone-summary" data-i18n="road_m1_summary">
-                Defining the interface, user experience, instance storage schema, and core architecture.
-              </p>
-            </div>
-            <ul class="milestone-checklist">
-              <li data-i18n="road_m1_c1">Instance storage schema</li>
-              <li data-i18n="road_m1_c2">Brand identity & web presence</li>
-              <li data-i18n="road_m1_c3">User experience architecture</li>
-            </ul>
-          </div>
-
-          <!-- Phase 02 -->
-          <div class="roadmap-milestone-box">
-            <div>
-              <div class="milestone-top-meta">
-                <span class="milestone-step-tag" data-i18n="road_m2_step">MILESTONE 02</span>
-                <span class="milestone-state-badge state-future" data-i18n="road_m2_badge">Upcoming</span>
-              </div>
-              <h3 class="milestone-name" data-i18n="road_m2_title">Core Development</h3>
-              <p class="milestone-summary" data-i18n="road_m2_summary">
-                Building the desktop shell, instance engine, Minecraft launch pipeline, and Modrinth API client.
-              </p>
-            </div>
-            <ul class="milestone-checklist">
-              <li data-i18n="road_m2_c1">Minecraft launch arguments</li>
-              <li data-i18n="road_m2_c2">Instance sandbox isolation</li>
-              <li data-i18n="road_m2_c3">Provider API integration</li>
-            </ul>
-          </div>
-
-          <!-- Phase 03 -->
-          <div class="roadmap-milestone-box">
-            <div>
-              <div class="milestone-top-meta">
-                <span class="milestone-step-tag" data-i18n="road_m3_step">MILESTONE 03</span>
-                <span class="milestone-state-badge state-future" data-i18n="road_m3_badge">Planned</span>
-              </div>
-              <h3 class="milestone-name" data-i18n="road_m3_title">Testing & Feedback</h3>
-              <p class="milestone-summary" data-i18n="road_m3_summary">
-                Closed community testing, performance benchmarking, stability validation, and bug fixing.
-              </p>
-            </div>
-            <ul class="milestone-checklist">
-              <li data-i18n="road_m3_c1">Closed preview testing</li>
-              <li data-i18n="road_m3_c2">System stability checks</li>
-              <li data-i18n="road_m3_c3">Community feedback review</li>
-            </ul>
-          </div>
-
-          <!-- Phase 04 -->
-          <div class="roadmap-milestone-box">
-            <div>
-              <div class="milestone-top-meta">
-                <span class="milestone-step-tag" data-i18n="road_m4_step">MILESTONE 04</span>
-                <span class="milestone-state-badge state-future" data-i18n="road_m4_badge">Future</span>
-              </div>
-              <h3 class="milestone-name" data-i18n="road_m4_title">Initial Public Preview</h3>
-              <p class="milestone-summary" data-i18n="road_m4_summary">
-                Sharing an initial preview build once core stability, sandbox safety, and performance are verified.
-              </p>
-            </div>
-            <ul class="milestone-checklist">
-              <li data-i18n="road_m4_c1">Windows installer release</li>
-              <li data-i18n="road_m4_c2">Setup guide & documentation</li>
-              <li data-i18n="road_m4_c3">Iterative update cycle</li>
-            </ul>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 7: CLOSING & SITE FOOTER
-         ==================================================================== -->
-    <section class="closing-composition-block">
-      <div class="container">
-        
-        <div class="closing-banner-card">
-          <div class="closing-brand-emblem">
-            <img src="./Quix Icon.png" alt="Quix 3D Logo" class="closing-brand-artwork" width="56" height="56">
-          </div>
-          <div class="section-eyebrow" style="justify-content: center;">
-            <span class="eyebrow-dot"></span>
-            <span data-i18n="closing_eyebrow">Join Early Development</span>
-          </div>
-
-          <h2 class="closing-title" data-i18n-html="closing_title">
-            We're building something<br>worth waiting for.
-          </h2>
-
-          <p class="closing-prose" data-i18n="closing_prose">
-            There is no public download available at this stage. Follow our organization on GitHub to track project milestones, release announcements, and development progress as Quix takes shape.
-          </p>
-
-          <div class="closing-actions-row">
-            <a href="https://github.com/QuixLauncher" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
-              </svg>
-              <span data-i18n="closing_btn_follow">Follow on GitHub</span>
-            </a>
-
-            <a href="#hero-desktop" class="btn btn-secondary">
-              <span data-i18n="closing_btn_concept">View Desktop Concept</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      
-      <div class="footer-top-row">
-        <div class="footer-brand-summary">
-          <a href="#top" class="brand-logo">
-            <div class="brand-symbol">
-              <img src="./quix-icon-64.png" srcset="./quix-icon-64.png 1x, ./Quix%20Icon.png 2x" alt="Quix official icon" width="30" height="30">
-            </div>
-            <span class="brand-text">Quix</span>
-          </a>
-          <p data-i18n="footer_brand_summary">
-            A free, modern Minecraft Java Edition launcher currently in planning and early development, initially for Windows.
-          </p>
-        </div>
-
-        <div class="footer-nav-columns">
-          <div>
-            <div class="footer-column-heading" data-i18n="footer_col_nav">Navigation</div>
-            <ul class="footer-column-links">
-              <li><a href="#reveal">Product Reveal</a></li>
-              <li><a href="#organization">Instances</a></li>
-              <li><a href="#discovery">Discovery</a></li>
-              <li><a href="#control">Control</a></li>
-              <li><a href="#roadmap">Development</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="footer-column-heading" data-i18n="footer_col_project">Project</div>
-            <ul class="footer-column-links">
-              <li><a href="https://github.com/QuixLauncher" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_org">GitHub Organization (@QuixLauncher) ↗</a></li>
-              <li><a href="https://github.com/QuixLauncher/quixlauncher.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_web_repo">Website Repository (Public) ↗</a></li>
-              <li><a href="https://github.com/QuixLauncher" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_updates">Development Updates ↗</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-legal-notice">
-        <p class="legal-prose-text" data-i18n="footer_legal_prose">
-          Quix is an independent project and is not affiliated with, endorsed by, or associated with Mojang Studios, Microsoft Corporation, CurseForge, or Modrinth. Minecraft is a trademark of its respective owner. Features, third-party integrations, and UI visuals shown are conceptual and subject to development progress and relevant platform permissions.
-        </p>
-        <div class="footer-copyright" data-i18n="footer_copyright">
-          © 2026 Quix. All rights reserved.
-        </div>
-      </div>
-
-    </div>
+  </div>
+
+  <div class="end">
+    <h2 data-t="end_title">O teu mundo<br>está à espera.</h2>
+    <p class="act">
+      <a class="button" href="https://github.com/QuixLauncher/quix-releases/releases/latest/download/QuixClient-setup.exe" data-t="hero_get">Transferir para Windows</a>
+      <span data-t="end_note">Versão 0.4.0, grátis.</span>
+    </p>
+  </div>
+
+  <footer>
+    <p data-t="legal">O QuixClient não é um produto oficial do Minecraft. Não tem aprovação nem ligação à Mojang ou à Microsoft.</p>
+    <p data-t="credits">Sons dos menus feitos com a <a href="https://elevenlabs.io">ElevenLabs</a>. Letra Geist, da Vercel. Os mods nas imagens são dos seus autores.</p>
+    <p><a href="https://github.com/QuixLauncher/quix-releases/releases" data-t="versions">Todas as versões</a></p>
   </footer>
-
-  <!-- Interactive JavaScript -->
-  <script src="./script.js"></script>
+</section>
+</main>
+<script src="site.js" defer></script>
 </body>
 </html>
