@@ -62,6 +62,7 @@ window.ENGLISH = {
     end_title: 'Your world<br>is waiting.',
     legal:
       'QuixClient is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.',
+    contact: 'Contact: <b>d4rkbytept</b> on Discord',
   },
   label: {
     alt_home:
